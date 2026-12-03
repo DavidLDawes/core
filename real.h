@@ -21,6 +21,11 @@
 
 #pragma once
 
+// Must come before the macros below: C23's <math.h> declares powr(), and with glibc 2.43+
+// the function-like powr macro would otherwise rewrite that declaration (into powf(),
+// "conflicting types for 'powf'") when a source file includes <math.h> later.
+#include <math.h>
+
 #if REAL_IS_DOUBLE
 
 typedef double real_t;
